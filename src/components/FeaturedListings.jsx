@@ -1,49 +1,50 @@
 import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { MapPin, ArrowRight, Heart, FileText } from 'lucide-react'
+import { asset } from '../assetUrl'
 
 const PROPERTIES = [
   {
-    id: 1, image: '/images/properties/prop1.png', type: 'Buy',
+    id: 1, image: asset('/images/properties/prop1.png'), type: 'Buy',
     price: 'KES 18.5M', period: '', title: 'Balozi Suites',
     location: 'Kilimani, Nairobi', beds: 3, baths: 2, sqm: 180,
     badge: 'Featured',
-    brochure: '/brochures/balozi-suites.pdf',
+    brochure: asset('/brochures/balozi-suites.pdf'),
   },
   {
-    id: 2, image: '/images/properties/next-apts.jpg', type: 'Buy',
+    id: 2, image: asset('/images/properties/next-apts.jpg'), type: 'Buy',
     price: 'KES 12.5M', period: '', title: 'NEXT Apartments',
     location: 'Embakasi, Nairobi', beds: 2, baths: 2, sqm: 110,
     badge: 'New Launch',
     brochure: null,
   },
   {
-    id: 3, image: '/images/properties/prop3.png', type: 'Rent',
+    id: 3, image: asset('/images/properties/prop3.png'), type: 'Rent',
     price: 'KES 42,000', period: '/mo', title: 'Crystal Oak',
     location: 'Kileleshwa, Nairobi', beds: 3, baths: 2, sqm: 175,
     badge: 'Brochure',
-    brochure: '/brochures/crystal-oak.pdf',
+    brochure: asset('/brochures/crystal-oak.pdf'),
   },
   {
-    id: 4, image: '/images/properties/prop4.png', type: 'Buy',
+    id: 4, image: asset('/images/properties/prop4.png'), type: 'Buy',
     price: 'KES 9.8M', period: '', title: 'Karura View',
     location: 'Runda, Nairobi', beds: 4, baths: 3, sqm: 260,
     badge: 'Brochure',
-    brochure: '/brochures/karura-view.pdf',
+    brochure: asset('/brochures/karura-view.pdf'),
   },
   {
-    id: 5, image: '/images/properties/prop2.png', type: 'Buy',
+    id: 5, image: asset('/images/properties/prop2.png'), type: 'Buy',
     price: 'KES 15M', period: '', title: 'Astana',
     location: 'Westlands, Nairobi', beds: 3, baths: 3, sqm: 200,
     badge: 'Catalogue',
-    brochure: '/brochures/catalogue-astana.pdf',
+    brochure: asset('/brochures/catalogue-astana.pdf'),
   },
   {
-    id: 6, image: '/images/properties/prop5.png', type: 'Buy',
+    id: 6, image: asset('/images/properties/prop5.png'), type: 'Buy',
     price: 'KES 22M', period: '', title: 'Kego Plaza 2',
     location: 'Nairobi CBD', beds: 0, baths: 0, sqm: 350,
     badge: 'Commercial',
-    brochure: '/brochures/kego-plaza-2.pdf',
+    brochure: asset('/brochures/kego-plaza-2.pdf'),
   },
 ]
 

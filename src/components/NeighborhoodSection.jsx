@@ -1,11 +1,12 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { MapPin, ArrowRight } from 'lucide-react'
+import { asset } from '../assetUrl'
 
 const NEIGHBORHOODS = [
   {
     name: 'Kilimani',
-    image: '/images/neighborhoods/kilimani.png',
+    image: asset('/images/neighborhoods/kilimani.png'),
     description: "Nairobi's most cosmopolitan suburb — vibrant dining, top schools, and modern high-rises with stunning city views.",
     listings: 420,
     avgRent: 'KES 55K/mo',
@@ -13,7 +14,7 @@ const NEIGHBORHOODS = [
   },
   {
     name: 'Kileleshwa',
-    image: '/images/neighborhoods/kileleshwa.png',
+    image: asset('/images/neighborhoods/kileleshwa.png'),
     description: 'A quiet, leafy neighbourhood favoured by families and expats seeking calm city living with easy access to amenities.',
     listings: 280,
     avgRent: 'KES 42K/mo',
@@ -21,7 +22,7 @@ const NEIGHBORHOODS = [
   },
   {
     name: 'Lavington',
-    image: '/images/neighborhoods/lavington.png',
+    image: asset('/images/neighborhoods/lavington.png'),
     description: "Prestigious, secure and serene — home to Nairobi's finest villa estates, diplomatic residences, and premium rentals.",
     listings: 190,
     avgRent: 'KES 70K/mo',

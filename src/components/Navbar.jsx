@@ -3,6 +3,7 @@ import { Link, useLocation } from '../router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Phone, Mail } from 'lucide-react'
 import { useBooking } from '../BookingContext'
+import { asset } from '../assetUrl'
 
 const LINKS = [
   { label: 'Home',           page: '/',                anchor: '#hero',    id: 'hero'          },
@@ -87,7 +88,7 @@ export default function Navbar() {
           {/* LOGO */}
           <Link to="/" className="shrink-0">
             <motion.img
-              src="/images/logos/logo-white.png"
+              src={asset('/images/logos/logo-white.png')}
               alt="Hirage Homes"
               className="h-14 w-auto"
               style={{ filter: 'drop-shadow(0 2px 12px rgba(255,255,255,0.18))' }}
@@ -166,7 +167,7 @@ export default function Navbar() {
               transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }}
             >
               <div className="flex items-center justify-between mb-10">
-                <img src="/images/logos/logo-white.png" alt="" className="h-12 w-auto" />
+                <img src={asset('/images/logos/logo-white.png')} alt="" className="h-12 w-auto" />
                 <motion.button
                   className="text-white/60 hover:text-white p-1.5"
                   onClick={() => setMobileOpen(false)}

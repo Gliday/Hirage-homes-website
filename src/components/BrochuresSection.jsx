@@ -2,14 +2,15 @@ import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { FileText, Eye, ArrowRight } from 'lucide-react'
 import PDFViewerModal from './PDFViewerModal'
+import { asset } from '../assetUrl'
 
 const BROCHURES = [
   {
     title: 'Balozi Suites',
     subtitle: 'Luxury residential development · Kilimani',
-    file: '/brochures/balozi-suites.pdf',
+    file: asset('/brochures/balozi-suites.pdf'),
     size: '16.9 MB',
-    image: '/images/properties/prop1.png',
+    image: asset('/images/properties/prop1.png'),
     tag: 'For Sale',
   },
   {
@@ -17,39 +18,39 @@ const BROCHURES = [
     subtitle: 'Modern city-edge living · Embakasi',
     file: null,
     size: null,
-    image: '/images/properties/next-apts.jpg',
+    image: asset('/images/properties/next-apts.jpg'),
     tag: 'New Launch',
   },
   {
     title: 'Catalogue Astana',
     subtitle: 'Westlands premium catalogue',
-    file: '/brochures/catalogue-astana.pdf',
+    file: asset('/brochures/catalogue-astana.pdf'),
     size: '25.6 MB',
-    image: '/images/properties/prop2.png',
+    image: asset('/images/properties/prop2.png'),
     tag: 'For Sale',
   },
   {
     title: 'Crystal Oak',
     subtitle: 'Serene residences · Kileleshwa',
-    file: '/brochures/crystal-oak.pdf',
+    file: asset('/brochures/crystal-oak.pdf'),
     size: '12.4 MB',
-    image: '/images/properties/prop3.png',
+    image: asset('/images/properties/prop3.png'),
     tag: 'For Rent',
   },
   {
     title: 'Karura View Apartments',
     subtitle: 'Nature & city blend · Runda',
-    file: '/brochures/karura-view.pdf',
+    file: asset('/brochures/karura-view.pdf'),
     size: '28 MB',
-    image: '/images/properties/prop4.png',
+    image: asset('/images/properties/prop4.png'),
     tag: 'For Sale',
   },
   {
     title: 'Kego Plaza 2',
     subtitle: 'Commercial & mixed-use · Nairobi CBD',
-    file: '/brochures/kego-plaza-2.pdf',
+    file: asset('/brochures/kego-plaza-2.pdf'),
     size: '0.5 MB',
-    image: '/images/properties/prop5.png',
+    image: asset('/images/properties/prop5.png'),
     tag: 'Commercial',
   },
 ]

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { asset } from '../assetUrl'
 
 /* ── Particle field – predetermined positions for performance ── */
 const PARTICLES = [
@@ -111,7 +112,7 @@ export default function KenyaAnimationBg({ nightBg = false }) {
       {nightBg && (
         <>
           <img
-            src="/images/bg/nairobi-night.jpg"
+            src={asset('/images/bg/nairobi-night.jpg')}
             alt=""
             className="absolute inset-0 w-full h-full object-cover object-center opacity-20"
           />

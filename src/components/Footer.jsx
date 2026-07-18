@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Instagram, Phone, Mail, MapPin, ArrowUpRight, MessageCircle } from 'lucide-react'
+import { asset } from '../assetUrl'
 
 const QUICK_LINKS = [
   { label: 'Home',            href: '#hero' },
@@ -28,7 +29,7 @@ export default function Footer() {
           {/* BRAND */}
           <div>
             <div className="flex items-center gap-3 mb-5">
-              <img src="/images/logos/logo-white.png" alt="" className="h-10 w-auto" />
+              <img src={asset('/images/logos/logo-white.png')} alt="" className="h-10 w-auto" />
             </div>
             <p className="text-white/65 font-inter text-[13.5px] leading-relaxed mb-6">
               "Your Gateway to Exceptional Living" — premium real estate advisory and

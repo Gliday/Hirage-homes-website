@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion'
 import { Search, MapPin, Home, Wallet, ArrowDown, CheckCircle, CalendarDays } from 'lucide-react'
+import { asset } from '../assetUrl'
 
 const VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260210_031346_d87182fb-b0af-4273-84d1-c6fd17d6bf0f.mp4'
 
-const HERO_BG      = '/images/bg/hero-family.jpg'
-const HANDOVER_IMG = '/images/bg/handover-card.jpg'
+const HERO_BG      = asset('/images/bg/hero-family.jpg')
+const HANDOVER_IMG = asset('/images/bg/handover-card.jpg')
 
 const WORDS = ['Your', 'Gateway', 'to', 'Exceptional', 'Living']
 
