@@ -9,12 +9,12 @@ export default {
         inter: ['Inter', 'sans-serif'],
       },
       colors: {
-        /* ── NAIROBI GOLD PALETTE ── */
-        navy:    { DEFAULT: '#0f2137', light: '#1a3c5e', dark: '#070f1a' },
-        gold:    { DEFAULT: '#c9983a', light: '#e2b84a', dim: '#a0762c' },
-        forest:  { DEFAULT: '#1a4d35', light: '#256647' },
-        amber:   { DEFAULT: '#d4772a', light: '#e8932a' },
-        ivory:   { DEFAULT: '#f7f3ec', warm: '#f0ebe0' },
+        /* ── AFRICAN PALETTE ── */
+        navy:    { DEFAULT: '#16213E', light: '#253562', dark: '#0D1523' },
+        gold:    { DEFAULT: '#D6A84F', light: '#E8BF65', dim: '#B08A3A' },
+        forest:  { DEFAULT: '#2F5D50', light: '#3D7A69' },
+        amber:   { DEFAULT: '#A65F3D', light: '#C07045' },
+        ivory:   { DEFAULT: '#F6EFE6', warm: '#FFFDF8' },
       },
       animation: {
         float:        'float 5s ease-in-out infinite',

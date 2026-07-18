@@ -105,7 +105,7 @@ function HouseIcon({ size = 28 }) {
 /* ── Main exported component ── */
 export default function KenyaAnimationBg({ nightBg = false }) {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 0 }} aria-hidden="true">
 
       {/* Optional night city photo layer */}
       {nightBg && (
@@ -115,18 +115,18 @@ export default function KenyaAnimationBg({ nightBg = false }) {
             alt=""
             className="absolute inset-0 w-full h-full object-cover object-center opacity-20"
           />
-          <div className="absolute inset-0 bg-[#0f2137]/70" />
+          <div className="absolute inset-0 bg-[#16213E]/70" />
         </>
       )}
 
       {/* Radial warm glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_60%,rgba(201,152,58,0.06)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_60%,rgba(214,168,79,0.06)_0%,transparent_70%)]" />
 
       {/* Gold rising particles */}
       {PARTICLES.map((p) => (
         <div
           key={p.id}
-          className="particle absolute bottom-0 rounded-full bg-[#c9983a]"
+          className="particle absolute bottom-0 rounded-full bg-[#D6A84F]"
           style={{
             left: p.l,
             width: `${p.s}px`,
@@ -151,13 +151,13 @@ export default function KenyaAnimationBg({ nightBg = false }) {
           >
             {/* floating loop */}
             <motion.div
-              className="text-[#c9983a] opacity-60"
+              className="text-[#D6A84F] opacity-60"
               animate={{ y: [0, -8, 0] }}
               transition={{ repeat: Infinity, duration: 2.8 + pin.id * 0.3, ease: 'easeInOut', delay: pin.delay }}
             >
               <PinIcon size={20} />
             </motion.div>
-            <span className="font-manrope font-bold text-[10px] tracking-widest uppercase text-[#c9983a]/50 whitespace-nowrap">
+            <span className="font-manrope font-bold text-[10px] tracking-widest uppercase text-[#D6A84F]/50 whitespace-nowrap">
               {pin.label}
             </span>
           </motion.div>
@@ -173,7 +173,7 @@ export default function KenyaAnimationBg({ nightBg = false }) {
       ].map((h, i) => (
         <motion.div
           key={i}
-          className="absolute text-[#c9983a] opacity-[0.12]"
+          className="absolute text-[#D6A84F] opacity-[0.12]"
           style={{ left: h.left, top: h.top }}
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 0.12, scale: 1 }}
@@ -189,7 +189,7 @@ export default function KenyaAnimationBg({ nightBg = false }) {
       ))}
 
       {/* Nairobi skyline silhouette at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 text-[#c9983a] opacity-[0.08] animate-skyline-in">
+      <div className="absolute bottom-0 left-0 right-0 text-[#D6A84F] opacity-[0.08] animate-skyline-in">
         <NairobiSkyline />
       </div>
 
@@ -197,7 +197,7 @@ export default function KenyaAnimationBg({ nightBg = false }) {
       {[25, 50, 75].map((y) => (
         <div
           key={y}
-          className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9983a]/8 to-transparent"
+          className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D6A84F]/8 to-transparent"
           style={{ top: `${y}%` }}
         />
       ))}

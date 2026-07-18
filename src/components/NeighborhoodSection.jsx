@@ -45,19 +45,16 @@ export default function NeighborhoodSection() {
           transition={{ duration: 0.7 }}
         >
           <div>
-            <p className="font-manrope font-bold text-[#c9a84c] text-[11px] tracking-[0.22em] uppercase mb-2">
+            <p className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.22em] uppercase mb-2">
               Where We Operate
             </p>
             <h2
-              className="text-[#0d1f35] font-bold"
+              className="text-[#16213E] font-bold"
               style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3rem)' }}
             >
               Neighbourhood Spotlight
             </h2>
           </div>
-          <p className="text-gray-400 font-inter text-sm max-w-xs text-right hidden sm:block leading-relaxed">
-            Based on Argwings Kodhek Rd — centrally placed to serve all key Nairobi suburbs
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
@@ -78,18 +75,18 @@ export default function NeighborhoodSection() {
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.7, ease: 'easeOut' }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f35]/96 via-[#0d1f35]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#16213E]/96 via-[#16213E]/40 to-transparent" />
 
               {/* BADGE */}
               <div className="absolute top-5 left-5">
-                <span className="px-3 py-1.5 rounded-full font-manrope font-bold text-[11px] text-[#0d1f35] bg-[#c9a84c] uppercase tracking-wide shadow-lg">
+                <span className="px-3 py-1.5 rounded-full font-manrope font-bold text-[11px] text-[#16213E] bg-[#D6A84F] uppercase tracking-wide shadow-lg">
                   {n.highlight}
                 </span>
               </div>
 
               {/* CONTENT */}
               <div className="absolute bottom-0 left-0 right-0 p-7">
-                <div className="flex items-center gap-1.5 text-[#c9a84c] font-manrope text-[12px] font-semibold mb-2">
+                <div className="flex items-center gap-1.5 text-[#D6A84F] font-manrope text-[12px] font-semibold mb-2">
                   <MapPin size={11} /> Nairobi, Kenya
                 </div>
                 <h3
@@ -98,22 +95,22 @@ export default function NeighborhoodSection() {
                 >
                   {n.name}
                 </h3>
-                <p className="text-white/60 font-inter text-[13.5px] leading-relaxed mb-5">{n.description}</p>
+                <p className="text-white/70 font-inter text-[13.5px] leading-relaxed mb-5">{n.description}</p>
 
                 <div className="flex items-center gap-6 mb-5">
                   <div>
                     <div className="text-white font-bold font-manrope text-[18px]">{n.listings}</div>
-                    <div className="text-white/35 font-manrope text-[10px] uppercase tracking-widest">Listings</div>
+                    <div className="text-white/50 font-manrope text-[10px] uppercase tracking-widest">Listings</div>
                   </div>
                   <div className="w-px h-8 bg-white/12" />
                   <div>
                     <div className="text-white font-bold font-manrope text-[18px]">{n.avgRent}</div>
-                    <div className="text-white/35 font-manrope text-[10px] uppercase tracking-widest">Avg Rent</div>
+                    <div className="text-white/50 font-manrope text-[10px] uppercase tracking-widest">Avg Rent</div>
                   </div>
                 </div>
 
                 <motion.button
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/15 bg-white/8 backdrop-blur-sm text-white font-manrope font-semibold text-[13px] hover:bg-[#c9a84c] hover:text-[#0d1f35] hover:border-transparent transition-all duration-250"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/15 bg-white/8 backdrop-blur-sm text-white font-manrope font-semibold text-[13px] hover:bg-[#D6A84F] hover:text-[#16213E] hover:border-transparent transition-all duration-250"
                   whileTap={{ scale: 0.95 }}
                 >
                   Browse Properties <ArrowRight size={13} />

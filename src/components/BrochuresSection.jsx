@@ -1,65 +1,76 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { FileText, Download, ArrowRight } from 'lucide-react'
+import { FileText, Eye, ArrowRight } from 'lucide-react'
+import PDFViewerModal from './PDFViewerModal'
 
 const BROCHURES = [
   {
     title: 'Balozi Suites',
-    subtitle: 'Luxury residential development',
+    subtitle: 'Luxury residential development · Kilimani',
     file: '/brochures/balozi-suites.pdf',
     size: '16.9 MB',
-    color: '#0d1f35',
     image: '/images/properties/prop1.png',
+    tag: 'For Sale',
   },
   {
     title: 'NEXT Apartments',
-    subtitle: 'Modern city-edge living',
+    subtitle: 'Modern city-edge living · Embakasi',
     file: null,
     size: null,
-    color: '#1a3c5e',
     image: '/images/properties/next-apts.jpg',
+    tag: 'New Launch',
   },
   {
     title: 'Catalogue Astana',
     subtitle: 'Westlands premium catalogue',
     file: '/brochures/catalogue-astana.pdf',
     size: '25.6 MB',
-    color: '#c9a84c',
     image: '/images/properties/prop2.png',
+    tag: 'For Sale',
   },
   {
     title: 'Crystal Oak',
-    subtitle: 'Kileleshwa serene residences',
+    subtitle: 'Serene residences · Kileleshwa',
     file: '/brochures/crystal-oak.pdf',
     size: '12.4 MB',
-    color: '#2d5a27',
     image: '/images/properties/prop3.png',
+    tag: 'For Rent',
   },
   {
     title: 'Karura View Apartments',
-    subtitle: 'Runda — nature & city blend',
+    subtitle: 'Nature & city blend · Runda',
     file: '/brochures/karura-view.pdf',
     size: '28 MB',
-    color: '#0d1f35',
     image: '/images/properties/prop4.png',
+    tag: 'For Sale',
   },
   {
     title: 'Kego Plaza 2',
-    subtitle: 'Commercial & mixed-use opportunity',
+    subtitle: 'Commercial & mixed-use · Nairobi CBD',
     file: '/brochures/kego-plaza-2.pdf',
     size: '0.5 MB',
-    color: '#7b3f00',
     image: '/images/properties/prop5.png',
+    tag: 'Commercial',
   },
 ]
 
 export default function BrochuresSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.1 })
+  const [pdfViewer, setPdfViewer] = useState(null)
 
   return (
-    <section id="brochures" className="py-24" style={{ background: '#f7f4ef' }}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+    <section id="brochures" className="py-24 relative overflow-hidden" style={{ background: '#F6EFE6' }}>
+
+      {/* Background glow */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[280px]"
+          style={{ background: 'radial-gradient(ellipse, rgba(214,168,79,0.07) 0%, transparent 70%)' }}
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
 
         <motion.div
           ref={ref}
@@ -69,11 +80,11 @@ export default function BrochuresSection() {
           transition={{ duration: 0.7 }}
         >
           <div>
-            <p className="font-manrope font-bold text-[#c9a84c] text-[11px] tracking-[0.22em] uppercase mb-2">
+            <p className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.22em] uppercase mb-2">
               Official Documents
             </p>
             <h2
-              className="text-[#0d1f35] font-bold leading-tight"
+              className="text-[#16213E] font-bold leading-tight"
               style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 2.9rem)' }}
             >
               Property Brochures
@@ -88,66 +99,78 @@ export default function BrochuresSection() {
           {BROCHURES.map((b, i) => (
             <motion.div
               key={b.title}
-              className="group rounded-2xl overflow-hidden bg-white shadow-[0_2px_20px_rgba(0,0,0,0.07)] hover:shadow-[0_16px_50px_rgba(13,31,53,0.13)] transition-all duration-500"
+              className="group rounded-3xl overflow-hidden bg-white shadow-[0_4px_28px_rgba(0,0,0,0.08)] hover:shadow-[0_22px_65px_rgba(22,33,62,0.15)] transition-all duration-500 cursor-pointer"
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.09, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -8 }}
             >
-              {/* THUMBNAIL */}
-              <div className="relative h-40 overflow-hidden">
+              {/* IMAGE + BOLD OVERLAID TITLE */}
+              <div className="relative h-64 overflow-hidden">
                 <img
                   src={b.image}
                   alt={b.title}
-                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
-                {/* PDF icon overlay */}
-                <div className="absolute bottom-3 right-3">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
-                    style={{ background: b.color }}
+                {/* Deep gradient for legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/45 to-transparent" />
+
+                {/* Top tag */}
+                <div className="absolute top-4 left-4">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-manrope font-bold bg-white/15 text-white border border-white/30 backdrop-blur-sm">
+                    {b.tag}
+                  </span>
+                </div>
+
+                {/* PDF icon */}
+                <div className="absolute top-4 right-4 w-9 h-9 rounded-xl flex items-center justify-center bg-white/15 border border-white/25 backdrop-blur-sm">
+                  <FileText size={16} className="text-white" />
+                </div>
+
+                {/* BOLD TITLE overlaid at bottom of image */}
+                <div className="absolute bottom-0 left-0 right-0 px-5 pb-5 pt-16">
+                  <h3
+                    className="text-white font-bold leading-tight mb-1.5"
+                    style={{
+                      fontFamily: '"Playfair Display", serif',
+                      fontSize: 'clamp(1.45rem, 2.1vw, 1.875rem)',
+                      textShadow: '0 2px 10px rgba(0,0,0,0.5)',
+                    }}
                   >
-                    <FileText size={18} className="text-white" />
-                  </div>
+                    {b.title}
+                  </h3>
+                  <p className="text-white/65 font-manrope text-[12.5px] leading-relaxed">
+                    {b.subtitle}
+                  </p>
                 </div>
               </div>
 
-              {/* BODY */}
-              <div className="p-5">
-                <h3
-                  className="text-[#0d1f35] font-bold text-[16px] mb-1"
-                  style={{ fontFamily: '"Playfair Display", serif' }}
-                >
-                  {b.title}
-                </h3>
-                <p className="text-gray-400 font-inter text-[13px] mb-4">{b.subtitle}</p>
-
+              {/* ACTION BAR */}
+              <div className="p-4">
                 {b.file ? (
                   <div className="flex items-center gap-2">
-                    <motion.a
-                      href={b.file}
-                      download
-                      className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#0d1f35] text-white font-manrope font-bold text-[13px]"
-                      whileHover={{ backgroundColor: '#c9a84c', color: '#0d1f35' }}
-                      whileTap={{ scale: 0.95 }}
+                    <motion.button
+                      onClick={() => setPdfViewer({ file: b.file, title: b.title })}
+                      className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#16213E] text-white font-manrope font-bold text-[13.5px]"
+                      whileHover={{ backgroundColor: '#D6A84F', color: '#16213E' }}
+                      whileTap={{ scale: 0.96 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Download size={14} />
-                      Download PDF
-                    </motion.a>
+                      <Eye size={15} />
+                      View Brochure
+                    </motion.button>
                     {b.size && (
-                      <span className="text-gray-400 font-manrope text-[12px] shrink-0">{b.size}</span>
+                      <span className="text-gray-400 font-manrope text-[12px] shrink-0 px-2">{b.size}</span>
                     )}
                   </div>
                 ) : (
                   <motion.a
                     href="#contact"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border-2 border-[#0d1f35]/20 text-[#0d1f35] font-manrope font-bold text-[13px] hover:bg-[#0d1f35] hover:text-white transition-colors duration-250"
-                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl border-2 border-[#16213E]/15 text-[#16213E] font-manrope font-bold text-[13.5px] hover:bg-[#16213E] hover:text-white transition-colors duration-250"
+                    whileTap={{ scale: 0.96 }}
                   >
-                    Request Info <ArrowRight size={13} />
+                    Request Info <ArrowRight size={14} />
                   </motion.a>
                 )}
               </div>
@@ -155,7 +178,6 @@ export default function BrochuresSection() {
           ))}
         </div>
 
-        {/* NOTE */}
         <motion.p
           className="text-center text-gray-400 font-inter text-[13px] mt-10"
           initial={{ opacity: 0 }}
@@ -163,11 +185,17 @@ export default function BrochuresSection() {
           transition={{ delay: 0.7 }}
         >
           Need a custom property search? &nbsp;
-          <a href="#contact" className="text-[#c9a84c] font-semibold hover:underline">
+          <a href="#contact" className="text-[#D6A84F] font-semibold hover:underline">
             Contact Flevian directly →
           </a>
         </motion.p>
       </div>
+
+      <PDFViewerModal
+        file={pdfViewer?.file ?? null}
+        title={pdfViewer?.title ?? ''}
+        onClose={() => setPdfViewer(null)}
+      />
     </section>
   )
 }

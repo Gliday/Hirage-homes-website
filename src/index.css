@@ -13,13 +13,13 @@ body {
 }
 
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #0f2137; }
-::-webkit-scrollbar-thumb { background: #c9983a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #e2b84a; }
+::-webkit-scrollbar-track { background: #16213E; }
+::-webkit-scrollbar-thumb { background: #D6A84F; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #E8BF65; }
 
-::selection { background: rgba(201,152,58,0.25); }
+::selection { background: rgba(214,168,79,0.25); }
 
-select option { background-color: #0f2137; color: #ffffff; }
+select option { background-color: #16213E; color: #ffffff; }
 
 /* ── Kenya particle animation ── */
 @keyframes rise {

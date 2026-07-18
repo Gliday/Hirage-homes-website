@@ -41,26 +41,27 @@ export default function TestimonialsSection() {
   }, [])
 
   return (
-    <section className="relative py-24 overflow-hidden" style={{ background: '#0a1a2e' }}>
+    <section className="relative pt-40 pb-24 overflow-hidden" style={{ background: '#111B30' }}>
 
-      {/* ── POST-5th-SCROLL: Kenya animation background ── */}
+      {/* ── Kenya animation background ── */}
       <KenyaAnimationBg nightBg={true} />
 
       {/* Section top edge */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9983a]/25 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D6A84F]/25 to-transparent" />
 
-      <div ref={ref} className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 text-center">
+      <div ref={ref} className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10">
 
         <motion.div
+          className="text-left mb-8"
           initial={{ opacity: 0, y: 28 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
         >
-          <p className="font-manrope font-bold text-[#c9983a] text-[11px] tracking-[0.22em] uppercase mb-3">
+          <p className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.22em] uppercase mb-3">
             Client Stories
           </p>
           <h2
-            className="text-white font-bold mb-16"
+            className="text-white font-bold"
             style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3rem)' }}
           >
             What Our Clients Say
@@ -79,21 +80,20 @@ export default function TestimonialsSection() {
             <div
               className="rounded-3xl p-10 sm:p-14 text-left relative"
               style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(201,152,58,0.18)',
-                backdropFilter: 'blur(12px)',
+                background: 'rgba(22,33,62,0.65)',
+                border: '1px solid rgba(214,168,79,0.30)',
+                backdropFilter: 'blur(16px)',
               }}
             >
               {/* Large decorative quote */}
               <div
-                className="text-[#c9983a] text-[6rem] leading-none absolute top-4 left-8 opacity-20 select-none"
+                className="text-[#D6A84F] text-[6rem] leading-none absolute top-4 left-8 opacity-20 select-none"
                 style={{ fontFamily: '"Playfair Display", serif' }}
               >
                 "
               </div>
 
-              {/* ── FIXED: was text-white/78, now higher contrast ── */}
-              <p className="text-white/88 font-inter text-[17px] leading-[1.78] mb-9 relative z-10 italic">
+              <p className="text-white font-inter text-[17px] leading-[1.78] mb-9 relative z-10 italic">
                 "{TESTIMONIALS[active].text}"
               </p>
 
@@ -104,15 +104,14 @@ export default function TestimonialsSection() {
                     <div className="text-white font-bold text-[17px]" style={{ fontFamily: '"Playfair Display", serif' }}>
                       {TESTIMONIALS[active].name}
                     </div>
-                    {/* ── FIXED: was text-white/38 ── */}
-                    <div className="text-white/60 font-manrope text-[13px]">
+                    <div className="text-white/80 font-manrope text-[13px]">
                       {TESTIMONIALS[active].role} · {TESTIMONIALS[active].location}
                     </div>
                   </div>
                 </div>
                 <div className="flex gap-1">
                   {Array.from({ length: TESTIMONIALS[active].rating }).map((_, i) => (
-                    <Star key={i} size={15} className="text-[#c9983a] fill-current" />
+                    <Star key={i} size={15} className="text-[#D6A84F] fill-current" />
                   ))}
                 </div>
               </div>
@@ -124,7 +123,7 @@ export default function TestimonialsSection() {
         <div className="flex items-center justify-center gap-5 mt-10 relative z-10">
           <motion.button
             onClick={() => setActive(i => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 text-white/60 hover:border-[#c9983a]/60 hover:text-[#c9983a] transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 text-white/80 hover:border-[#D6A84F]/60 hover:text-[#D6A84F] transition-colors"
             whileTap={{ scale: 0.88 }}
           >
             <ChevronLeft size={17} />
@@ -136,7 +135,7 @@ export default function TestimonialsSection() {
                 key={i}
                 onClick={() => setActive(i)}
                 className={`rounded-full transition-all duration-300 ${
-                  i === active ? 'w-7 h-2.5 bg-[#c9983a]' : 'w-2.5 h-2.5 bg-white/25 hover:bg-white/45'
+                  i === active ? 'w-7 h-2.5 bg-[#D6A84F]' : 'w-2.5 h-2.5 bg-white/25 hover:bg-white/45'
                 }`}
                 whileTap={{ scale: 0.85 }}
               />
@@ -145,7 +144,7 @@ export default function TestimonialsSection() {
 
           <motion.button
             onClick={() => setActive(i => (i + 1) % TESTIMONIALS.length)}
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 text-white/60 hover:border-[#c9983a]/60 hover:text-[#c9983a] transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 text-white/80 hover:border-[#D6A84F]/60 hover:text-[#D6A84F] transition-colors"
             whileTap={{ scale: 0.88 }}
           >
             <ChevronRight size={17} />
