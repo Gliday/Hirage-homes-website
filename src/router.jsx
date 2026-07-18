@@ -1,12 +1,19 @@
 import { createContext, useContext, useState, useEffect, Children } from 'react'
 
+// Strip trailing slash: '/Hirage-homes-website/' → '/Hirage-homes-website'
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+function stripBase(pathname) {
+  return pathname.startsWith(BASE) ? pathname.slice(BASE.length) || '/' : pathname
+}
+
 const Ctx = createContext({ path: '/', setPath: () => {} })
 
 export function Router({ children }) {
-  const [path, setPath] = useState(window.location.pathname)
+  const [path, setPath] = useState(() => stripBase(window.location.pathname))
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname)
+    const onPop = () => setPath(stripBase(window.location.pathname))
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
@@ -23,12 +30,12 @@ export function Link({ to, children, className, style, onClick }) {
   const { setPath } = useContext(Ctx)
   const handle = (e) => {
     e.preventDefault()
-    window.history.pushState({}, '', to)
+    window.history.pushState({}, '', BASE + to)
     setPath(to)
     window.scrollTo(0, 0)
     onClick?.()
   }
-  return <a href={to} className={className} style={style} onClick={handle}>{children}</a>
+  return <a href={BASE + to} className={className} style={style} onClick={handle}>{children}</a>
 }
 
 export function Routes({ children }) {

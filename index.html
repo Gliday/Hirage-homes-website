@@ -2,6 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Restore path encoded by 404.html for GitHub Pages SPA routing
+      ;(function(){
+        var q = window.location.search
+        if (q[1] === '/') {
+          var decoded = q.slice(1).split('&').map(function(s){ return s.replace(/~and~/g,'&') }).join('?')
+          window.history.replaceState(null, null, window.location.pathname.replace(/\/?$/,'')+decoded+window.location.hash)
+        }
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hirage Homes KE — Your Gateway to Exceptional Living</title>
     <meta name="description" content="Premium verified property listings in Kilimani, Kileleshwa, and Lavington. Hirage Homes — Nairobi's trusted real estate partner." />
