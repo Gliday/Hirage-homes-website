@@ -2,10 +2,10 @@ import { useRef, useEffect, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const STATS = [
-  { end: 2400, suffix: '+', label: 'Active Listings',   icon: '🏠' },
-  { end: 1200, suffix: '+', label: 'Happy Clients',     icon: '🤝' },
-  { end: 47,   suffix: '',  label: 'Neighbourhoods',    icon: '📍' },
-  { end: 8,    suffix: ' Yrs', label: 'Of Excellence', icon: '⭐' },
+  { end: 2400, suffix: '+', label: 'Active Listings',    desc: 'Verified properties across Nairobi' },
+  { end: 1200, suffix: '+', label: 'Happy Clients',      desc: 'Families who found their perfect home' },
+  { end: 47,   suffix: '',  label: 'Neighbourhoods',      desc: 'Areas covered across the city' },
+  { end: 8,    suffix: '',  label: 'Years of Excellence', desc: 'Trusted by Nairobi since 2016' },
 ]
 
 const BADGES = [
@@ -19,7 +19,7 @@ function Counter({ end, suffix, isInView }) {
   const [count, setCount] = useState(0)
   useEffect(() => {
     if (!isInView) return
-    const dur = 2000
+    const dur = 1800
     const start = performance.now()
     const tick = (now) => {
       const p = Math.min((now - start) / dur, 1)
@@ -33,62 +33,92 @@ function Counter({ end, suffix, isInView }) {
 
 export default function StatsSection() {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, amount: 0.25 })
+  const isInView = useInView(ref, { once: true, amount: 0.2 })
 
   return (
-    <section className="bg-[#16213E] py-20 overflow-hidden">
-      <div ref={ref} className="max-w-6xl mx-auto px-6 lg:px-10">
+    <section className="bg-[#0D1523] overflow-hidden">
 
+      {/* Top gold rule */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D6A84F]/40 to-transparent" />
+
+      {/* Main stats grid */}
+      <div ref={ref} className="max-w-7xl mx-auto px-6 lg:px-16 py-20 lg:py-28">
+
+        {/* Eyebrow */}
         <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 28 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          className="flex items-center gap-4 mb-16"
+          initial={{ opacity: 0, x: -20 }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.6 }}
         >
-          <p className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.22em] uppercase mb-3">By the Numbers</p>
-          <h2
-            className="text-white font-bold"
-            style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(1.9rem, 4vw, 2.9rem)' }}
-          >
-            Nairobi's Most Trusted Real Estate Partner
-          </h2>
+          <span className="block w-10 h-px bg-[#D6A84F]" />
+          <span className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.26em] uppercase">
+            By The Numbers
+          </span>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Stats row */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/8">
           {STATS.map((s, i) => (
             <motion.div
               key={i}
-              className="rounded-2xl p-7 text-center cursor-default transition-all duration-300"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)' }}
-              initial={{ opacity: 0, y: 40 }}
+              className="px-0 lg:px-8 pb-12 lg:pb-0 first:pl-0"
+              initial={{ opacity: 0, y: 32 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.15 + i * 0.1, duration: 0.7 }}
-              whileHover={{ background: 'rgba(214,168,79,0.10)', borderColor: 'rgba(214,168,79,0.35)' }}
+              transition={{ delay: i * 0.11, duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="text-3xl mb-3">{s.icon}</div>
+              {/* Large number */}
               <div
-                className="text-[#E8BF65] font-bold leading-none mb-2"
-                style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)' }}
+                className="font-bold leading-none mb-3"
+                style={{
+                  fontFamily: '"Playfair Display", serif',
+                  fontSize: 'clamp(3.8rem, 7vw, 6.5rem)',
+                  color: '#E8BF65',
+                  textShadow: '0 0 60px rgba(214,168,79,0.15)',
+                }}
               >
                 <Counter end={s.end} suffix={s.suffix} isInView={isInView} />
               </div>
-              <div className="text-white/70 font-manrope font-semibold text-[13px] uppercase tracking-wider">{s.label}</div>
+
+              {/* Label */}
+              <div
+                className="font-manrope font-bold text-white text-[14px] mb-1.5 uppercase tracking-wider"
+              >
+                {s.label}
+              </div>
+
+              {/* Desc */}
+              <div className="font-inter text-white/40 text-[12.5px] leading-relaxed">
+                {s.desc}
+              </div>
+
+              {/* Animated underline */}
+              <motion.div
+                className="mt-5 h-px bg-[#D6A84F]/40"
+                initial={{ scaleX: 0 }}
+                animate={isInView ? { scaleX: 1 } : {}}
+                transition={{ delay: 0.3 + i * 0.11, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: 'left' }}
+              />
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* TRUST MARQUEE */}
-      <div className="mt-16 border-t border-b border-white/8 py-3.5 overflow-hidden">
-        <div className="flex w-max animate-marquee">
+      {/* Trust marquee */}
+      <div className="border-t border-white/6 py-3.5 overflow-hidden">
+        <div className="flex w-max" style={{ animation: 'marquee 32s linear infinite' }}>
           {BADGES.map((b, i) => (
-            <span key={i} className="flex items-center gap-3 px-7 font-manrope font-semibold text-[12px] text-white/55 uppercase tracking-widest whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D6A84F] shrink-0" />
+            <span key={i} className="flex items-center gap-3 px-7 font-manrope font-semibold text-[11px] text-white/40 uppercase tracking-widest whitespace-nowrap">
+              <span className="w-1 h-1 rounded-full bg-[#D6A84F]/60 shrink-0" />
               {b}
             </span>
           ))}
         </div>
       </div>
+
+      {/* Bottom gold rule */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D6A84F]/20 to-transparent" />
     </section>
   )
 }

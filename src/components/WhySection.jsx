@@ -4,87 +4,154 @@ import { ShieldCheck, MapPin, Users, DollarSign } from 'lucide-react'
 
 const FEATURES = [
   {
+    num: '01',
     icon: ShieldCheck,
     title: 'Verified Listings',
     description: 'Every property is personally visited and confirmed by our team before it appears on our platform. Zero fake listings — guaranteed.',
-    dark: true,
   },
   {
+    num: '02',
     icon: MapPin,
     title: 'Prime Nairobi Locations',
     description: 'Curated properties in Kilimani, Kileleshwa, Lavington, Westlands, Karen, and Runda — where you actually want to be.',
-    dark: false,
   },
   {
+    num: '03',
     icon: Users,
     title: 'Expert Guidance',
     description: 'Flevian and our team bring 8+ years of Nairobi real estate knowledge. We know every neighbourhood, price trend, and hidden gem.',
-    dark: true,
   },
   {
+    num: '04',
     icon: DollarSign,
     title: 'Transparent Pricing',
     description: 'No hidden fees. No surprises at signing. The price you see is the price you pay — we keep everything clear and honest.',
-    dark: false,
   },
 ]
 
+function MaskReveal({ children, delay = 0, isInView }) {
+  return (
+    <div style={{ overflow: 'hidden' }}>
+      <motion.div
+        initial={{ y: '110%' }}
+        animate={isInView ? { y: '0%' } : {}}
+        transition={{ duration: 0.78, delay, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  )
+}
+
 export default function WhySection() {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, amount: 0.12 })
+  const isInView = useInView(ref, { once: true, amount: 0.1 })
 
   return (
-    <section id="why" className="py-24" style={{ background: '#F6EFE6' }}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+    <section id="why" style={{ background: '#F6EFE6' }} className="overflow-hidden">
 
-        <motion.div
-          ref={ref}
-          className="text-center max-w-xl mx-auto mb-16"
-          initial={{ opacity: 0, y: 28 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.22em] uppercase mb-3">
-            Why Hirage Homes
-          </p>
-          <h2
-            className="text-[#16213E] font-bold mb-4"
-            style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3rem)' }}
+      <div className="max-w-7xl mx-auto px-6 lg:px-16 py-24 lg:py-32">
+
+        {/* Top row: header left + overline right */}
+        <div ref={ref} className="grid lg:grid-cols-2 gap-10 lg:gap-20 mb-20 lg:mb-28 items-end">
+
+          <div>
+            <div className="flex items-center gap-4 mb-6">
+              <span className="block w-10 h-px bg-[#D6A84F]" />
+              <span className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.26em] uppercase">
+                Why Hirage Homes
+              </span>
+            </div>
+
+            <MaskReveal delay={0.08} isInView={isInView}>
+              <h2
+                className="text-[#16213E] font-bold"
+                style={{
+                  fontFamily: '"Playfair Display", serif',
+                  fontSize: 'clamp(2.4rem, 5vw, 4rem)',
+                  lineHeight: 1.1,
+                }}
+              >
+                Real Estate,<br />Done Right.
+              </h2>
+            </MaskReveal>
+          </div>
+
+          <motion.p
+            className="text-gray-500 font-inter text-[16px] leading-[1.8] lg:pt-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.35, duration: 0.7 }}
           >
-            Real Estate, Done Right
-          </h2>
-          <p className="text-gray-500 font-inter text-[15.5px] leading-relaxed">
-            We go beyond listings — guiding you every step of the way, from first search to getting the keys.
-          </p>
-        </motion.div>
+            We go beyond listings — guiding you every step of the way, from first search to getting the keys. Here's what sets us apart.
+          </motion.p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Features grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#E8DFD3]">
           {FEATURES.map((f, i) => {
             const Icon = f.icon
             return (
               <motion.div
                 key={i}
-                className="group p-8 rounded-2xl bg-white border border-transparent hover:border-[#D6A84F]/25 shadow-[0_2px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_48px_rgba(22,33,62,0.11)] transition-all duration-400"
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -6 }}
+                className="relative bg-[#F6EFE6] p-10 lg:p-14 group overflow-hidden cursor-default"
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ delay: 0.1 + i * 0.1, duration: 0.6 }}
+                whileHover={{ backgroundColor: '#fff' }}
               >
-                <motion.div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-300"
-                  style={{ background: f.dark ? '#16213E' : 'rgba(214,168,79,0.12)' }}
-                  whileHover={{ scale: 1.1, rotate: 4 }}
-                  transition={{ duration: 0.28 }}
+                {/* Background oversized number */}
+                <div
+                  className="absolute select-none pointer-events-none"
+                  style={{
+                    fontFamily: '"Playfair Display", serif',
+                    fontSize: 'clamp(7rem, 14vw, 11rem)',
+                    fontWeight: 900,
+                    color: 'rgba(214,168,79,0.08)',
+                    top: '-0.1em',
+                    right: '-0.05em',
+                    lineHeight: 1,
+                    transition: 'color 0.4s ease',
+                  }}
                 >
-                  <Icon size={22} className="text-[#D6A84F]" />
+                  {f.num}
+                </div>
+
+                {/* Icon circle */}
+                <motion.div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-8"
+                  style={{ background: '#16213E' }}
+                  whileHover={{ scale: 1.08, rotate: 3 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <Icon size={20} className="text-[#D6A84F]" />
                 </motion.div>
+
+                {/* Number label */}
+                <div className="font-manrope font-bold text-[#D6A84F] text-[11px] tracking-[0.22em] uppercase mb-3">
+                  {f.num}
+                </div>
+
+                {/* Title */}
                 <h3
-                  className="text-[#16213E] font-bold text-[18px] mb-3"
+                  className="text-[#16213E] font-bold text-[22px] mb-4"
                   style={{ fontFamily: '"Playfair Display", serif' }}
                 >
                   {f.title}
                 </h3>
-                <p className="text-gray-500 font-inter text-[14px] leading-relaxed">{f.description}</p>
+
+                {/* Description */}
+                <p className="text-gray-500 font-inter text-[14.5px] leading-[1.75] relative z-10">
+                  {f.description}
+                </p>
+
+                {/* Bottom gold accent line */}
+                <motion.div
+                  className="absolute bottom-0 left-0 h-0.5 bg-[#D6A84F]"
+                  initial={{ width: 0 }}
+                  whileHover={{ width: '100%' }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                />
               </motion.div>
             )
           })}

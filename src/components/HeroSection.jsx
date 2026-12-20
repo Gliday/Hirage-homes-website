@@ -8,7 +8,13 @@ const VIDEO_URL =
 const HERO_BG      = asset('/images/bg/hero-family.jpg')
 const HANDOVER_IMG = asset('/images/bg/handover-card.jpg')
 
-const WORDS = ['Your', 'Gateway', 'to', 'Exceptional', 'Living']
+const WORDS = [
+  { text: 'Your',        gold: false },
+  { text: 'Gateway',     gold: false },
+  { text: 'to',          gold: false },
+  { text: 'Exceptional', gold: true  },
+  { text: 'Living',      gold: false },
+]
 
 const QUICK_STATS = [
   { value: '2,400+', label: 'Listings'    },
@@ -91,24 +97,25 @@ export default function HeroSection() {
             </span>
           </motion.div>
 
-          {/* ANIMATED HEADLINE */}
-          <h1 className="flex flex-wrap justify-center lg:justify-start gap-x-3 gap-y-0.5 mb-6">
-            {WORDS.map((word, i) => (
-              <motion.span
-                key={i}
-                className="leading-[1.05] font-bold inline-block"
-                style={{
-                  fontFamily: '"Playfair Display", serif',
-                  fontSize: 'clamp(2.6rem, 5.2vw, 5rem)',
-                  color: word === 'Exceptional' ? '#E8BF65' : '#ffffff',
-                  textShadow: '0 2px 16px rgba(0,0,0,0.6)',
-                }}
-                initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ delay: 0.3 + i * 0.13, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {word}
-              </motion.span>
+          {/* ANIMATED HEADLINE — per-word mask reveal */}
+          <h1 className="flex flex-wrap justify-center lg:justify-start gap-x-3 gap-y-1 mb-6">
+            {WORDS.map(({ text, gold }, i) => (
+              <span key={i} style={{ overflow: 'hidden', display: 'inline-block' }}>
+                <motion.span
+                  className="leading-[1.08] font-bold inline-block"
+                  style={{
+                    fontFamily: '"Playfair Display", serif',
+                    fontSize: 'clamp(2.6rem, 5.2vw, 5rem)',
+                    color: gold ? '#E8BF65' : '#ffffff',
+                    textShadow: gold ? '0 0 48px rgba(232,191,101,0.3)' : '0 2px 16px rgba(0,0,0,0.6)',
+                  }}
+                  initial={{ y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ delay: 0.3 + i * 0.14, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {text}
+                </motion.span>
+              </span>
             ))}
           </h1>
 

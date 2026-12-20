@@ -24,6 +24,28 @@ export default function Footer() {
     <footer id="contact" className="bg-[#0D1523] text-white pt-20 pb-8">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
+        {/* Editorial statement row */}
+        <div className="flex items-center justify-between gap-8 pb-16 mb-16 border-b border-white/8">
+          <h3
+            className="font-bold text-white/90"
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.8rem)',
+              lineHeight: 1.15,
+              maxWidth: '520px',
+            }}
+          >
+            Your Gateway to<br />
+            <span style={{ color: '#D6A84F' }}>Exceptional Living.</span>
+          </h3>
+          <div className="shrink-0 hidden md:block">
+            <div className="flex items-center gap-2 text-white/35 font-manrope text-[12px] uppercase tracking-widest">
+              <span className="w-8 h-px bg-[#D6A84F]/40" />
+              Nairobi, Kenya — Est. 2016
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-white/10">
 
           {/* BRAND */}
