@@ -170,10 +170,10 @@ export default function FeaturedListings() {
               </div>
 
               {/* CARD BODY */}
-              <div className="p-5 pt-4">
+              <div className="p-6 pt-5">
 
-                {/* PRICE — hero element, Zillow-style */}
-                <div className="flex items-baseline gap-1 mb-1.5">
+                {/* PRICE */}
+                <div className="flex items-baseline gap-1 mb-2">
                   <span
                     className="font-bold text-[#D6A84F]"
                     style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.5rem' }}
@@ -187,30 +187,30 @@ export default function FeaturedListings() {
 
                 {/* TITLE */}
                 <h3
-                  className="text-[#16213E] font-bold mb-2 leading-snug"
+                  className="text-[#16213E] font-bold mb-3 leading-snug"
                   style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.2rem' }}
                 >
                   {prop.title}
                 </h3>
 
                 {/* LOCATION */}
-                <div className="flex items-center gap-1.5 text-gray-400 font-manrope text-[12.5px] mb-4">
+                <div className="flex items-center gap-1.5 text-gray-400 font-manrope text-[12.5px] mb-5">
                   <MapPin size={11} className="text-[#D6A84F] shrink-0" />
                   {prop.location}
                 </div>
 
-                {/* STATS */}
+                {/* STATS — dot separators like Home.com */}
                 {prop.beds > 0 ? (
-                  <div className="flex items-center gap-3 text-gray-500 font-manrope text-[13px] mb-4 pb-4 border-b border-gray-100">
-                    <span><strong className="text-[#16213E]">{prop.beds}</strong> BD</span>
-                    <span className="w-px h-3.5 bg-gray-200" />
-                    <span><strong className="text-[#16213E]">{prop.baths}</strong> BA</span>
-                    <span className="w-px h-3.5 bg-gray-200" />
-                    <span><strong className="text-[#16213E]">{prop.sqm}</strong> m²</span>
+                  <div className="text-gray-500 font-manrope text-[13px] mb-5 pb-5 border-b border-gray-100">
+                    <span className="text-[#16213E] font-semibold">{prop.beds}</span> Beds
+                    <span className="mx-2 text-gray-300">·</span>
+                    <span className="text-[#16213E] font-semibold">{prop.baths}</span> Baths
+                    <span className="mx-2 text-gray-300">·</span>
+                    <span className="text-[#16213E] font-semibold">{prop.sqm}</span> m²
                   </div>
                 ) : (
-                  <div className="text-gray-500 font-manrope text-[13px] mb-4 pb-4 border-b border-gray-100">
-                    <strong className="text-[#16213E]">{prop.sqm}</strong> m² floor space
+                  <div className="text-gray-500 font-manrope text-[13px] mb-5 pb-5 border-b border-gray-100">
+                    <span className="text-[#16213E] font-semibold">{prop.sqm}</span> m² floor space
                   </div>
                 )}
 

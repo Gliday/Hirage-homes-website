@@ -119,7 +119,7 @@ export default function WhySection() {
 
                 {/* Icon circle */}
                 <motion.div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-8"
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-10"
                   style={{ background: '#16213E' }}
                   whileHover={{ scale: 1.08, rotate: 3 }}
                   transition={{ duration: 0.25 }}
@@ -134,14 +134,14 @@ export default function WhySection() {
 
                 {/* Title */}
                 <h3
-                  className="text-[#16213E] font-bold text-[22px] mb-4"
+                  className="text-[#16213E] font-bold text-[22px] mb-5"
                   style={{ fontFamily: '"Playfair Display", serif' }}
                 >
                   {f.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-500 font-inter text-[14.5px] leading-[1.75] relative z-10">
+                <p className="text-gray-500 font-inter text-[14.5px] leading-[1.85] relative z-10">
                   {f.description}
                 </p>
 

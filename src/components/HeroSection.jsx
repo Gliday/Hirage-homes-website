@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Search, MapPin, Home, Wallet, ArrowDown, CheckCircle, CalendarDays, ChevronDown } from 'lucide-react'
+import { Search, MapPin, ArrowDown, CheckCircle } from 'lucide-react'
 import { asset } from '../assetUrl'
 
 const VIDEO_URL =
@@ -23,30 +24,10 @@ const QUICK_STATS = [
   { value: '8 Yrs',  label: 'Experience'  },
 ]
 
-const FILTERS = [
-  {
-    icon: MapPin,
-    placeholder: 'Location',
-    options: ['Kilimani', 'Kileleshwa', 'Lavington', 'Westlands', 'Karen', 'Runda', 'Embakasi', 'Parklands'],
-  },
-  {
-    icon: Home,
-    placeholder: 'Transaction',
-    options: ['Buy', 'Rent', 'For Sale', 'Mortgage'],
-  },
-  {
-    icon: CalendarDays,
-    placeholder: 'Short Stay',
-    options: ['Daily Rate', 'Weekly Stay', 'Monthly Rental', 'Serviced Apartment', 'BnB / Airbnb'],
-  },
-  {
-    icon: Wallet,
-    placeholder: 'Budget',
-    options: ['Under KES 30K/mo', 'KES 30K–80K/mo', 'KES 80K+/mo', 'Under KES 5M', 'KES 5M–20M', 'KES 20M+'],
-  },
-]
+const TABS = ['Buy', 'Rent', 'Short Stay']
 
 export default function HeroSection() {
+  const [activeTab, setActiveTab] = useState('Buy')
   return (
     <section id="hero" className="relative min-h-screen flex flex-col overflow-hidden">
 
@@ -131,11 +112,11 @@ export default function HeroSection() {
             Nairobi's most sought-after neighbourhoods — verified listings, real guidance.
           </motion.p>
 
-          {/* ── SEARCH BAR ── */}
+          {/* ── SEARCH BAR ── Home.com style: pill tabs + text input ── */}
           <motion.div
-            className="w-full rounded-2xl p-2"
+            className="w-full rounded-2xl overflow-hidden"
             style={{
-              background: 'rgba(13,18,38,0.75)',
+              background: 'rgba(13,18,38,0.78)',
               backdropFilter: 'blur(32px)',
               WebkitBackdropFilter: 'blur(32px)',
               border: '1px solid rgba(214,168,79,0.32)',
@@ -145,61 +126,38 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.25, duration: 0.7 }}
           >
-            {/* ── DESKTOP: all 4 filters + button in one row ── */}
-            <div className="hidden lg:flex items-center gap-0.5">
-              {FILTERS.map(({ icon: Icon, placeholder, options }, idx) => (
-                <div
-                  key={idx}
-                  className="relative flex items-center gap-2 flex-1 min-w-0 px-3 py-2.5 rounded-xl hover:bg-white/6 transition-colors"
+            {/* Pill tabs */}
+            <div className="flex gap-1 p-2 pb-0 border-b border-white/[0.07]">
+              {TABS.map(tab => (
+                <motion.button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-5 py-2.5 rounded-t-xl font-manrope font-semibold text-[13px] transition-all ${
+                    activeTab === tab
+                      ? 'bg-[#D6A84F] text-[#16213E]'
+                      : 'text-white/55 hover:text-white hover:bg-white/8'
+                  }`}
+                  whileTap={{ scale: 0.94 }}
                 >
-                  <Icon size={13} className="text-[#D6A84F] shrink-0" />
-                  <select
-                    defaultValue=""
-                    className="bg-transparent text-white font-manrope text-[12.5px] w-full outline-none cursor-pointer appearance-none pr-4"
-                  >
-                    <option value="" disabled className="bg-[#16213E]">{placeholder}</option>
-                    {options.map(o => <option key={o} className="bg-[#16213E]">{o}</option>)}
-                  </select>
-                  <ChevronDown size={11} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/35 pointer-events-none shrink-0" />
-                </div>
+                  {tab}
+                </motion.button>
               ))}
-              {/* Divider */}
-              <div className="w-px h-7 bg-white/12 shrink-0 mx-1" />
+            </div>
+
+            {/* Search input row */}
+            <div className="flex items-center gap-3 px-4 py-3">
+              <MapPin size={15} className="text-[#D6A84F] shrink-0" />
+              <input
+                type="text"
+                placeholder={`Search ${activeTab === 'Short Stay' ? 'serviced apartments, AirBnB…' : activeTab === 'Rent' ? 'neighbourhood, estate, name…' : 'area, development, street…'}`}
+                className="flex-1 bg-transparent text-white font-manrope text-[13.5px] outline-none placeholder:text-white/35 py-1"
+              />
               <motion.button
-                className="flex items-center gap-1.5 px-5 py-2.5 mx-0.5 rounded-xl font-manrope font-bold text-[13.5px] text-[#16213E] bg-[#D6A84F] shrink-0 whitespace-nowrap shadow-lg"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl font-manrope font-bold text-[13.5px] text-[#16213E] bg-[#D6A84F] shrink-0 shadow-lg"
                 whileHover={{ scale: 1.04, boxShadow: '0 8px 28px rgba(214,168,79,0.65)' }}
                 whileTap={{ scale: 0.96 }}
               >
                 <Search size={14} /> Search
-              </motion.button>
-            </div>
-
-            {/* ── MOBILE: 2×2 grid + full-width button ── */}
-            <div className="lg:hidden">
-              <div className="grid grid-cols-2 gap-1 mb-1.5">
-                {FILTERS.map(({ icon: Icon, placeholder, options }, idx) => (
-                  <div
-                    key={idx}
-                    className="relative flex items-center gap-2 px-3 py-2.5 rounded-xl hover:bg-white/6 transition-colors"
-                  >
-                    <Icon size={13} className="text-[#D6A84F] shrink-0" />
-                    <select
-                      defaultValue=""
-                      className="bg-transparent text-white font-manrope text-[12.5px] w-full outline-none cursor-pointer appearance-none pr-4"
-                    >
-                      <option value="" disabled className="bg-[#16213E]">{placeholder}</option>
-                      {options.map(o => <option key={o} className="bg-[#16213E]">{o}</option>)}
-                    </select>
-                    <ChevronDown size={11} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/35 pointer-events-none shrink-0" />
-                  </div>
-                ))}
-              </div>
-              <motion.button
-                className="flex items-center justify-center gap-2 w-full px-6 py-3 rounded-xl font-manrope font-bold text-[14px] text-[#16213E] bg-[#D6A84F] shadow-lg"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.96 }}
-              >
-                <Search size={15} /> Search Properties
               </motion.button>
             </div>
           </motion.div>

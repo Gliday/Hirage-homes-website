@@ -87,7 +87,7 @@ export default function CTASection() {
 
             {/* Contact info */}
             <motion.div
-              className="space-y-3 text-white/50 font-manrope text-[13.5px]"
+              className="space-y-4 text-white/50 font-manrope text-[13.5px]"
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.6, duration: 0.6 }}
@@ -126,7 +126,7 @@ export default function CTASection() {
               >
                 Get in Touch
               </div>
-              <p className="text-white/50 font-inter text-[14px] mb-8 leading-relaxed">
+              <p className="text-white/50 font-inter text-[14px] mb-10 leading-[1.75]">
                 Our team typically responds within the hour. Let's find your perfect property together.
               </p>
 

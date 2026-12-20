@@ -153,8 +153,8 @@ export default function TestimonialsSection() {
 
                   {/* Quote text */}
                   <p
-                    className="text-white/90 font-inter leading-[1.82] mb-10 relative z-10 italic"
-                    style={{ fontSize: 'clamp(1rem, 1.8vw, 1.15rem)' }}
+                    className="text-white/90 font-inter leading-[1.92] mb-10 relative z-10 italic"
+                    style={{ fontSize: 'clamp(1.05rem, 1.9vw, 1.2rem)' }}
                   >
                     "{t.text}"
                   </p>
