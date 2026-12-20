@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Search, MapPin, Home, Wallet, ArrowDown, CheckCircle, CalendarDays } from 'lucide-react'
+import { Search, MapPin, Home, Wallet, ArrowDown, CheckCircle, CalendarDays, ChevronDown } from 'lucide-react'
 import { asset } from '../assetUrl'
 
 const VIDEO_URL =
@@ -150,16 +150,17 @@ export default function HeroSection() {
               {FILTERS.map(({ icon: Icon, placeholder, options }, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 flex-1 min-w-0 px-3 py-2.5 rounded-xl hover:bg-white/6 transition-colors"
+                  className="relative flex items-center gap-2 flex-1 min-w-0 px-3 py-2.5 rounded-xl hover:bg-white/6 transition-colors"
                 >
                   <Icon size={13} className="text-[#D6A84F] shrink-0" />
                   <select
                     defaultValue=""
-                    className="bg-transparent text-white font-manrope text-[12.5px] w-full outline-none cursor-pointer appearance-none"
+                    className="bg-transparent text-white font-manrope text-[12.5px] w-full outline-none cursor-pointer appearance-none pr-4"
                   >
                     <option value="" disabled className="bg-[#16213E]">{placeholder}</option>
                     {options.map(o => <option key={o} className="bg-[#16213E]">{o}</option>)}
                   </select>
+                  <ChevronDown size={11} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/35 pointer-events-none shrink-0" />
                 </div>
               ))}
               {/* Divider */}
@@ -179,16 +180,17 @@ export default function HeroSection() {
                 {FILTERS.map(({ icon: Icon, placeholder, options }, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-xl hover:bg-white/6 transition-colors"
+                    className="relative flex items-center gap-2 px-3 py-2.5 rounded-xl hover:bg-white/6 transition-colors"
                   >
                     <Icon size={13} className="text-[#D6A84F] shrink-0" />
                     <select
                       defaultValue=""
-                      className="bg-transparent text-white font-manrope text-[12.5px] w-full outline-none cursor-pointer appearance-none"
+                      className="bg-transparent text-white font-manrope text-[12.5px] w-full outline-none cursor-pointer appearance-none pr-4"
                     >
                       <option value="" disabled className="bg-[#16213E]">{placeholder}</option>
                       {options.map(o => <option key={o} className="bg-[#16213E]">{o}</option>)}
                     </select>
+                    <ChevronDown size={11} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/35 pointer-events-none shrink-0" />
                   </div>
                 ))}
               </div>

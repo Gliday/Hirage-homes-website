@@ -58,11 +58,17 @@ export default function StatsSection() {
         </motion.div>
 
         {/* Stats row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/8">
-          {STATS.map((s, i) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {STATS.map((s, i) => {
+            const cls = ['px-5 sm:px-6 lg:px-8 pb-10 lg:pb-0']
+            if (i === 0) cls.push('lg:pl-0')
+            if (i % 2 === 1) cls.push('border-l border-white/[0.08]')
+            if (i >= 2) cls.push('border-t border-white/[0.08] pt-10 lg:pt-0 lg:border-t-0')
+            if (i === 2) cls.push('lg:border-l lg:border-white/[0.08]')
+            return (
             <motion.div
               key={i}
-              className="px-0 lg:px-8 pb-12 lg:pb-0 first:pl-0"
+              className={cls.join(' ')}
               initial={{ opacity: 0, y: 32 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.11, duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
@@ -101,7 +107,8 @@ export default function StatsSection() {
                 style={{ transformOrigin: 'left' }}
               />
             </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
